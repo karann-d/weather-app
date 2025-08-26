@@ -27,7 +27,7 @@ function App() {
     cloudy: "https://images.pexels.com/photos/209845/pexels-photo-209845.jpeg",
   };
   const intialState = {
-    bg: "https://images.pexels.com/photos/2849133/pexels-photo-2849133.jpeg",
+    bg: "https://images.pexels.com/photos/31967940/pexels-photo-31967940.jpeg",
   };
   function reducer(state, action) {
     switch (action.type) {
@@ -114,6 +114,7 @@ function App() {
             borderRadius: 3,
             backgroundColor: "#212121",
             position: "relative",
+            transition: "transform 2s ease-in-out",
           }}
         >
           <Search getWeather={getWeather} />
@@ -124,7 +125,6 @@ function App() {
             sx={{
               height: 200,
               width: "100%",
-              transition: "opacity 1.5s ease",
             }}
             key={state.bg}
             image={state.bg}

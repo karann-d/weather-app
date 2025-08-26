@@ -10,3 +10,7 @@ input{
   background-color: transparent !important;
   
 }
+div{
+  transition: all 0.3s ease-in-out !important;
+ 
+}
