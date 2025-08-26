@@ -1,32 +1,57 @@
-import { useEffect } from "react";
+import { useState, useReducer, useEffect } from "react";
 import Center from "./components/centerContent/Center";
 import Content from "./components/MainContent/Content";
 import { useGlobalContext } from "./context/Context";
-import { Container, Box, Card, CardMedia, CardContent } from "@mui/material";
+import {
+  Container,
+  Box,
+  Card,
+  CardMedia,
+  CardContent,
+  Switch,
+} from "@mui/material";
 import "./App.css";
 import axios from "axios";
 import Search from "./components/Search/Search";
 
 function App() {
-  const { userQuery, setUserQuery } = useGlobalContext();
-
   const bgWeb =
     "https://images.pexels.com/photos/2849133/pexels-photo-2849133.jpeg";
-  const sunWeb =
-    "https://images.pexels.com/photos/31967940/pexels-photo-31967940.jpeg";
-  const rainWeb =
-    "https://images.pexels.com/photos/31967940/pexels-photo-31967940.jpeg";
-  const winterWeb =
-    "https://images.pexels.com/photos/6017481/pexels-photo-6017481.jpeg";
+
+  const { userQuery, setUserQuery } = useGlobalContext();
+  const bgObject = {
+    rain: "https://images.pexels.com/photos/9206097/pexels-photo-9206097.jpeg",
+    sun: "https://images.pexels.com/photos/31967940/pexels-photo-31967940.jpeg",
+    winter:
+      "https://images.pexels.com/photos/6017481/pexels-photo-6017481.jpeg",
+    cloudy: "https://images.pexels.com/photos/209845/pexels-photo-209845.jpeg",
+  };
+  const intialState = {
+    bg: "https://images.pexels.com/photos/2849133/pexels-photo-2849133.jpeg",
+  };
+  function reducer(state, action) {
+    switch (action.type) {
+      case "rain":
+        return { ...state, bg: bgObject.rain };
+      case "cloudy":
+        return { ...state, bg: bgObject.cloudy };
+      case "sun":
+        return { ...state, bg: bgObject.sun };
+      case "winter":
+        return { ...state, bg: bgObject.winter };
+      default:
+        return state;
+    }
+  }
+
+  const [state, dispatch] = useReducer(reducer, intialState);
 
   const getWeather = async () => {
     try {
-      // Combine city and state safely
       const cityState = encodeURIComponent(
         userQuery.city + "," + userQuery.state
       );
 
-      // Full URL for API call
       const url =
         "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/" +
         cityState +
@@ -36,7 +61,6 @@ function App() {
 
       console.log(data);
 
-      // Update userQuery with weather data
       setUserQuery((prev) => ({
         ...prev,
         temp: data.currentConditions.temp,
@@ -44,7 +68,21 @@ function App() {
         windSpeed: data.currentConditions.windspeed,
         humidity: data.currentConditions.humidity,
         uv: data.currentConditions.uvindex,
+        type: data.currentConditions.icon,
       }));
+      if (data.currentConditions.icon.includes("rain")) {
+        dispatch({ type: "rain" });
+        console.log("rain");
+      } else if (
+        data.currentConditions.icon.includes("cloudy") ||
+        data.currentConditions.icon.includes("partly-cloudy-day")
+      ) {
+        dispatch({ type: "cloudy" });
+        console.log("cloudy");
+      } else {
+        dispatch({ type: "sun" });
+        console.log("sun");
+      }
     } catch (err) {
       console.error("Weather API Error:", err);
     }
@@ -83,8 +121,13 @@ function App() {
           <CardMedia
             component="img"
             alt="weather"
-            sx={{ height: 200, width: "100%" }}
-            image={sunWeb}
+            sx={{
+              height: 200,
+              width: "100%",
+              transition: "opacity 1.5s ease",
+            }}
+            key={state.bg}
+            image={state.bg}
           />
           <CardContent>
             <Content />

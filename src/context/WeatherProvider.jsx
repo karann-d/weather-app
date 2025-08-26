@@ -10,6 +10,7 @@ const WeatherProvider = ({ children }) => {
     windSpeed: "",
     humidity: "",
     uv: "0",
+    type: "",
   });
 
   return (

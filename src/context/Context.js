@@ -1,6 +1,5 @@
 // app/src/context/Context.js
 import { createContext, useContext } from "react";
-import { getWeather } from "../api/Weather";
 
 const Context = createContext({
   userQuery: {

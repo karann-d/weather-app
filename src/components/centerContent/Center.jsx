@@ -16,7 +16,7 @@ function Center() {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          top: "25%",
+          top: "19%",
           left: 0,
           width: "100%",
           height: "100%",
@@ -27,6 +27,7 @@ function Center() {
         </Typography>
         <Typography>{userQuery.city}</Typography>
         <Typography>Sunrise at {sunRiseTime}</Typography>
+        <Typography> {userQuery.type}</Typography>
       </Box>
     </div>
   );

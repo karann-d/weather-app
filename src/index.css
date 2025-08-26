@@ -3,10 +3,10 @@
   padding: 0;
   box-sizing: border-box;
   font-family: 'Poppins', sans-serif !important;
-  color: #ffffffde;
+  color: #ffffffde !important;
   font-size: 18px;
 }
-input[type=text]{
+input{
   background-color: transparent !important;
   
 }
